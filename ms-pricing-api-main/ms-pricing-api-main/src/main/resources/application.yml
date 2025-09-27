@@ -1,0 +1,29 @@
+spring:
+  profiles:
+    active: dev   # opcional: activa el perfil dev por defecto
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: 9425036
+    pool:
+      initial-size: 5
+      max-size: 20
+
+  sql:
+    init:
+      mode: never
+
+logging:
+  level:
+    io.r2dbc: DEBUG
+    org.springframework.r2dbc.connection: DEBUG
+
+server:
+  port: 8081
